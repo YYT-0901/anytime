@@ -1,0 +1,11 @@
+<div class="container" onswipe="handleSwipe">
+    <text class="title">设置</text>
+    
+    <text class="label">工作时长</text>
+    <picker class="picker" range="{{timeRange}}" value="{{workTimeText}}" selected="{{workIndex}}" onchange="changeWork"></picker>
+    
+    <text class="label">休息时长</text>
+    <picker class="picker" range="{{timeRange}}" value="{{restTimeText}}" selected="{{restIndex}}" onchange="changeRest"></picker>
+    
+    <text class="save-btn" onclick="saveAndBack">保存</text>
+</div>

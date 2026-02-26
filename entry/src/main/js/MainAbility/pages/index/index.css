@@ -1,0 +1,86 @@
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #000000;
+}
+
+.mode-text {
+    font-size: 32px;
+    color: #AAAAAA;
+    margin-bottom: 12px;
+}
+
+.timer-text {
+    font-size: 80px;
+    font-weight: bold;
+    color: #FF6B6B;
+    margin-bottom: 12px;
+}
+
+.status-text {
+    font-size: 28px;
+    color: #888888;
+    margin-bottom: 20px;
+}
+
+.hint-text {
+    font-size: 22px;
+    color: #555555;
+    position: absolute;
+    bottom: 40px;
+}
+
+.toast-text {
+    font-size: 28px;
+    color: #FFFFFF;
+    font-weight: bold;
+    background-color: rgba(78, 205, 196, 0.9);
+    border-radius: 20px;
+    padding: 12px 24px;
+}
+
+.vibrating-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+.vibrating-title {
+    font-size: 36px;
+    color: #FFE66D;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.vibrating-time {
+    font-size: 72px;
+    color: #FFE66D;
+    font-weight: bold;
+    margin-bottom: 24px;
+}
+
+.vibrating-hint {
+    font-size: 28px;
+    color: #000000;
+    background-color: #FFE66D;
+    border-radius: 24px;
+    padding: 12px 32px;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
