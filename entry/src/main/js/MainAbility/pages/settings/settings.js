@@ -15,6 +15,7 @@ export default {
         restIndex: 4,
         workTimeText: '25分钟',
         restTimeText: '5分钟',
+        screenOnTimer: null,
         timeRange: ['1分钟', '2分钟', '3分钟', '4分钟', '5分钟', '6分钟', '7分钟', '8分钟', '9分钟', '10分钟', 
                     '11分钟', '12分钟', '13分钟', '14分钟', '15分钟', '16分钟', '17分钟', '18分钟', '19分钟', '20分钟',
                     '21分钟', '22分钟', '23分钟', '24分钟', '25分钟', '26分钟', '27分钟', '28分钟', '29分钟', '30分钟',
@@ -26,10 +27,27 @@ export default {
     onInit() {
         this.loadSettings();
         this.keepScreenOn();
+        this.startScreenOnRefresh();
     },
 
     onDestroy() {
+        this.stopScreenOnRefresh();
         this.releaseScreenOn();
+    },
+
+    startScreenOnRefresh() {
+        var self = this;
+        this.stopScreenOnRefresh();
+        this.screenOnTimer = setInterval(function() {
+            self.keepScreenOn();
+        }, 4 * 60 * 1000);
+    },
+
+    stopScreenOnRefresh() {
+        if (this.screenOnTimer) {
+            clearInterval(this.screenOnTimer);
+            this.screenOnTimer = null;
+        }
     },
 
     keepScreenOn() {

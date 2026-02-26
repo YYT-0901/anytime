@@ -27,6 +27,7 @@ export default {
         timer: null,
         vibrationTimer: null,
         vibrationInterval: null,
+        screenOnTimer: null,
         showAddMinute: false,
         timerScale: 1,
         nextModeText: '休息',
@@ -41,10 +42,27 @@ export default {
 
     onShow() {
         this.keepScreenOn();
+        this.startScreenOnRefresh();
     },
 
     onHide() {
         this.releaseScreenOn();
+        this.stopScreenOnRefresh();
+    },
+
+    startScreenOnRefresh() {
+        var self = this;
+        this.stopScreenOnRefresh();
+        this.screenOnTimer = setInterval(function() {
+            self.keepScreenOn();
+        }, 4 * 60 * 1000);
+    },
+
+    stopScreenOnRefresh() {
+        if (this.screenOnTimer) {
+            clearInterval(this.screenOnTimer);
+            this.screenOnTimer = null;
+        }
     },
 
     keepScreenOn() {
@@ -110,6 +128,7 @@ export default {
     onDestroy() {
         this.stopTimer();
         this.stopVibration();
+        this.stopScreenOnRefresh();
         this.releaseScreenOn();
     },
 
@@ -176,7 +195,7 @@ export default {
                 this.addOneMinute();
             }
         } else if (e.direction === 'up') {
-            if (!this.isVibrating) {
+            if (!this.isVibrating && this.status !== 'running') {
                 this.goToSettings();
             }
         }

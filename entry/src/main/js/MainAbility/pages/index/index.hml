@@ -1,17 +1,15 @@
 <div class="container" onswipe="handleSwipe" onclick="handleTap">
-    <div if="{{showVibrating}}" class="vibrating-container">
-        <text class="vibrating-title">{{nextModeText}}</text>
-        <text class="vibrating-time">{{nextDisplayTime}}</text>
-        <text class="vibrating-hint">点击开始</text>
-    </div>
-    
-    <div if="{{!showVibrating}}">
-        <text class="mode-text">{{modeText}}</text>
-        <text class="timer-text" style="color: {{timerColor}};">{{displayTime}}</text>
 
-        <text if="{{showAddMinute}}" class="toast-text">+1分钟</text>
+    <text if="{{showVibrating}}" class="vibrating-title">{{nextModeText}}</text>
+    <text if="{{showVibrating}}" class="vibrating-time">{{nextDisplayTime}}</text>
+    <text if="{{showVibrating}}" class="vibrating-hint">点击开始</text>
 
-        <text class="status-text">{{statusText}}</text>
-        <text if="{{showHint}}" class="hint-text">{{hintText}}</text>
-    </div>
+    <text if="{{!showVibrating}}" class="mode-text">{{modeText}}</text>
+    <text if="{{!showVibrating}}" class="timer-text" style="color: {{timerColor}};">{{displayTime}}</text>
+
+    <text if="{{!showVibrating && showAddMinute}}" class="toast-text">+1分钟</text>
+
+    <text if="{{!showVibrating && showHint}}" class="status-text">{{statusText}}</text>
+    <text if="{{!showVibrating && showHint}}" class="hint-text">{{hintText}}</text>
+
 </div>

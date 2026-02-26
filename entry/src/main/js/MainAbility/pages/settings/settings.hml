@@ -1,11 +1,22 @@
 <div class="container" onswipe="handleSwipe">
+<!-- 标题 -->
     <text class="title">设置</text>
-    
-    <text class="label">工作时长</text>
-    <picker class="picker" range="{{timeRange}}" value="{{workTimeText}}" selected="{{workIndex}}" onchange="changeWork"></picker>
-    
-    <text class="label">休息时长</text>
-    <picker class="picker" range="{{timeRange}}" value="{{restTimeText}}" selected="{{restIndex}}" onchange="changeRest"></picker>
-    
+
+<!-- 使用stack作为容器，实现左右并排布局 -->
+    <stack class="picker-container">
+    <!-- 左侧：工作时长区域 -->
+        <div class="left-column">
+            <text class="label">工作时长</text>
+            <picker-view class="picker" range="{{timeRange}}" value="{{workTimeText}}" selected="{{workIndex}}" onchange="changeWork"></picker-view>
+        </div>
+
+    <!-- 右侧：休息时长区域 -->
+        <div class="right-column">
+            <text class="label">休息时长</text>
+            <picker-view class="picker" range="{{timeRange}}" value="{{restTimeText}}" selected="{{restIndex}}" onchange="changeRest"></picker-view>
+        </div>
+    </stack>
+
+<!-- 保存按钮 -->
     <text class="save-btn" onclick="saveAndBack">保存</text>
 </div>

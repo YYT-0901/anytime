@@ -1,6 +1,20 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "storePassword": "000000195FFB6C9BF07DD649C601C5B650FE0EDD7DC13A6166409EACE24DB36C7684B644656BF213D2",
+          "certpath": "D:/STUDY/beijing_universiti_folder6/codelabs/anytime/anytime.cer",
+          "keyAlias": "Alias1",
+          "keyPassword": "00000019DA837D4F9E7AF73824195D68E624513C5868F67D535E57DB3AE09C04C91ADE7C7345F2586E",
+          "profile": "D:/STUDY/beijing_universiti_folder6/codelabs/anytime/anytimeDebug.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "D:/STUDY/beijing_universiti_folder6/codelabs/anytime/new.p12"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
