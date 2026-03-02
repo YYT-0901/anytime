@@ -1,3 +1,5 @@
+![裁剪的圆形图片](./img/裁剪的圆形图片.png)
+
 # AnyTime - 循环倒计时应用
 
 鸿蒙轻量级智能穿戴设备 (liteWearable) 循环计时应用
@@ -61,4 +63,4 @@ MyApplication/
 
 - **设备类型**: liteWearable
 - **Bundle Name**: com.anytime.anytime
-- **版本**: 1.0.0
+- **版本**: 5.0.0
